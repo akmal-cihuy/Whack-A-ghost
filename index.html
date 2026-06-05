@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-A-Mole: Neon Arcade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+
+    <div id="mainMenu" class="screen active">
+        <h1 class="game-title">WHACK-A-MOLE<br><span>NEON ARCADE</span></h1>
+        <div class="menu-buttons">
+            <button id="startMenuBtn" class="btn btn-primary">START GAME</button>
+            <button id="howToPlayBtn" class="btn btn-secondary">HOW TO PLAY</button>
+            <button id="achievementsBtn" class="btn btn-secondary">ACHIEVEMENTS</button>
+        </div>
+        <div class="menu-stats">
+            <p>HIGH SCORE: <span id="menuHighScore">0</span></p>
+        </div>
+    </div>
+
+    <div id="howToPlayModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>HOW TO PLAY</h2>
+            <ul class="mole-guide">
+                <li><span class="preview normal"></span> <strong>Normal Mole:</strong> +10 Pts (1-2s)</li>
+                <li><span class="preview golden"></span> <strong>Golden Mole:</strong> +50 Pts (Rare, 1s)</li>
+                <li><span class="preview diamond"></span> <strong>Diamond Mole:</strong> +100 Pts (Very Rare)</li>
+                <li><span class="preview bomb"></span> <strong>Bomb Mole:</strong> -25 Pts (Avoid!)</li>
+            </ul>
+            <p class="combo-info">🔥 Maintain combos for multipliers! (Up to x3 at 15 hits)</p>
+            <button id="closeHowToBtn" class="btn btn-secondary">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="achievementsModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>ACHIEVEMENTS</h2>
+            <div id="achievementsList" class="achievements-list">
+                </div>
+            <button id="closeAchBtn" class="btn btn-secondary">CLOSE</button>
+        </div>
+    </div>
+
+    <div id="gameScreen" class="screen hidden">
+        <div class="hud">
+            <div class="hud-item">
+                <span class="label">SCORE</span>
+                <span id="scoreDisplay" class="value text-glow">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">COMBO</span>
+                <span id="comboDisplay" class="value secondary-glow">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="label">HIGH SCORE</span>
+                <span id="highScoreDisplay" class="value">0</span>
+            </div>
+            <div id="timerContainer" class="hud-item timer-box">
+                <span class="label">TIME</span>
+                <span id="timerDisplay" class="value warning-glow">60</span>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            <div class="grid-3x3">
+                <div class="hole" data-index="0"><div class="mole"></div></div>
+                <div class="hole" data-index="1"><div class="mole"></div></div>
+                <div class="hole" data-index="2"><div class="mole"></div></div>
+                <div class="hole" data-index="3"><div class="mole"></div></div>
+                <div class="hole" data-index="4"><div class="mole"></div></div>
+                <div class="hole" data-index="5"><div class="mole"></div></div>
+                <div class="hole" data-index="6"><div class="mole"></div></div>
+                <div class="hole" data-index="7"><div class="mole"></div></div>
+                <div class="hole" data-index="8"><div class="mole"></div></div>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button id="pauseBtn" class="btn btn-secondary">PAUSE</button>
+            <button id="restartBtn" class="btn btn-secondary">RESTART</button>
+        </div>
+    </div>
+
+    <div id="gameOverScreen" class="screen hidden">
+        <h1 class="game-title flag-glow">GAME OVER</h1>
+        <div class="stats-panel">
+            <div class="stat-row"><span>Final Score:</span><span id="finalScore" class="text-glow">0</span></div>
+            <div class="stat-row"><span>Highest Combo:</span><span id="finalCombo">0</span></div>
+            <div class="stat-row"><span>Accuracy:</span><span id="finalAccuracy">0%</span></div>
+            <div class="stat-row"><span>Total Hits:</span><span id="finalHits">0</span></div>
+            <div class="stat-row"><span>High Score:</span><span id="finalHighScore">0</span></div>
+        </div>
+        <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
+        <button id="mainMenuBtn" class="btn btn-secondary">MAIN MENU</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+:root {
+    --bg-dark: #0a0a16;
+    --neon-blue: #00f0ff;
+    --neon-purple: #bd00ff;
+    --neon-pink: #ff007c;
+    --neon-gold: #ffd700;
+    --text-light: #ffffff;
+    --hole-dark: #05050d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Canvas */
+#particleCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Screens Layout */
+.screen {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.hidden { display: none !important; }
+
+/* Typography & Glows */
+.game-title {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-purple);
+    margin-bottom: 40px;
+    line-height: 1.1;
+}
+
+.game-title span {
+    font-size: 2rem;
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+.text-glow { text-shadow: 0 0 10px var(--neon-blue); color: var(--neon-blue); }
+.secondary-glow { text-shadow: 0 0 10px var(--neon-purple); color: var(--neon-purple); }
+.warning-glow { text-shadow: 0 0 10px var(--neon-pink); color: var(--neon-pink); }
+.flag-glow { text-shadow: 0 0 15px var(--neon-pink); color: #fff; }
+
+/* Buttons */
+.btn {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--neon-blue);
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.25s ease;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 124, 0.3);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary:hover {
+    background: var(--neon-pink);
+    box-shadow: 0 0 25px var(--neon-pink);
+}
+
+.btn-secondary:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--neon-blue);
+}
+
+/* HUD */
+.hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.hud-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hud-item .label { font-size: 0.75rem; color: #8a8ab0; margin-bottom: 2px; letter-spacing: 1px;}
+.hud-item .value { font-size: 1.4rem; font-weight: bold; }
+
+/* Grid & Holes */
+.grid-container {
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 450px;
+    background: rgba(189, 0, 255, 0.05);
+    border: 3px solid var(--neon-purple);
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow: 0 0 30px rgba(189, 0, 255, 0.2);
+    margin-bottom: 20px;
+}
+
+.grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 15px;
+    height: 100%;
+}
+
+.hole {
+    background: var(--hole-dark);
+    border-radius: 50%;
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    box-shadow: inset 0 10px 20px rgba(0,0,0,0.8), 0 4px 10px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Mole Design */
+.mole {
+    position: absolute;
+    bottom: -100%;
+    left: 15%;
+    width: 70%;
+    height: 85%;
+    border-radius: 50% 50% 20% 20%;
+    background: linear-gradient(#a0522d, #5c2e16);
+    transition: bottom 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mole.up { bottom: 5%; }
+
+/* Mole Variants */
+.mole.normal { background: linear-gradient(#965838, #5c321a); border: 2px solid #3d1f0f;}
+.mole.golden { 
+    background: linear-gradient(#ffe047, #b38600); 
+    border: 2px solid var(--neon-gold);
+    box-shadow: 0 0 20px var(--neon-gold);
+}
+.mole.diamond { 
+    background: linear-gradient(#57ebff, #0072b3); 
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+.mole.bomb { 
+    background: linear-gradient(#2d2d3d, #111116); 
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 15px rgba(255, 0, 124, 0.5);
+}
+/* Features inside mole face using pseudo-elements */
+.mole::before, .mole::after {
+    content: '';
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+}
+/* Eyes base layout */
+.mole::before {
+    top: 25%; left: 25%; width: 12px; height: 12px;
+    background: #fff;
+    box-shadow: 20px 0 0 #fff;
+}
+.mole.bomb::before { background: #ff0055; box-shadow: 20px 0 0 #ff0055; }
+
+/* Hit Animation */
+.mole.hit-animation {
+    transform: scale(0.8) translateY(20px);
+    opacity: 0.5;
+}
+
+/* Modals */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(5, 5, 13, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #121225;
+    border: 2px solid var(--neon-purple);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 0 40px var(--neon-purple);
+}
+
+.mole-guide { list-style: none; text-align: left; margin: 20px 0; }
+.mole-guide li { display: flex; align-items: center; margin-bottom: 12px; font-size: 0.95rem;}
+.preview { width: 24px; height: 24px; display: inline-block; border-radius: 50%; margin-right: 15px; }
+.preview.normal { background: #965838; }
+.preview.golden { background: var(--neon-gold); box-shadow: 0 0 8px var(--neon-gold); }
+.preview.diamond { background: var(--neon-blue); box-shadow: 0 0 8px var(--neon-blue); }
+.preview.bomb { background: #2d2d3d; border: 1px solid var(--neon-pink); }
+
+.achievements-list {
+    max-height: 250px;
+    overflow-y: auto;
+    margin: 20px 0;
+    padding-right: 5px;
+}
+
+.achievement-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(255,255,255,0.03);
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 4px solid #333;
+    font-size: 0.9rem;
+}
+.achievement-item.unlocked {
+    border-left-color: var(--neon-blue);
+    background: rgba(0, 240, 255, 0.05);
+}
+
+/* Stats Panel */
+.stats-panel {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+.stat-row:last-child { margin-bottom: 0; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.1); }
+
+/* Custom Effects and Critical UI updates */
+.time-warning {
+    animation: flashRed 1s infinite alternate;
+}
+.time-critical {
+    animation: flashRedCritical 0.4s infinite alternate;
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes flashRed { from { background: rgba(255, 255, 255, 0.05); } to { background: rgba(255, 0, 124, 0.2); border-color: var(--neon-pink); } }
+@keyframes flashRedCritical { from { background: rgba(255, 0, 124, 0.2); } to { background: rgba(255, 0, 124, 0.6); border-color: #ff0000; box-shadow: 0 0 15px #ff0000; } }
+
+/* Mobile Adaptations */
+@media (max-width: 480px) {
+    .game-title { font-size: 2.2rem; }
+    .game-title span { font-size: 1.5rem; }
+    .hud { grid-template-columns: repeat(2, 1fr); }
+    .grid-container { padding: 10px; }
+    .grid-3x3 { gap: 10px; }
+    .btn { padding: 10px 20px; font-size: 1rem; }
+}
